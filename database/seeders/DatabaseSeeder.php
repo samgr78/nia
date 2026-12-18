@@ -15,11 +15,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $admin = User::factory()->create(['name' => 'admin', 'email' => 'admin@nia.test']);
+        $admin->forceFill(['role' => 'admin'])->save();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $player = User::factory()->create(['name' => 'joueur', 'email' => 'joueur@nia.test']);
+
+        $prompt = Prompt::create([
+            'user_id' => $player->id,
+            'original_text' => "C'est quoi Laravel ?",
+            'normalized_text' => 'c est quoi laravel',
+        ]);
+
+        $prompt->answers()->create([
+            'user_id' => $player->id,
+            'body' => 'Un framework PHP.',
+            'status' => AnswerStatus::Validated,
+            'validated_at' => now(),
         ]);
     }
 }
